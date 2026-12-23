@@ -1,0 +1,11 @@
+# Changelog
+
+Notable user-facing changes are recorded here.
+
+## Unreleased
+
+- Add `PyJWTVerifier`, an `orbit-auth` `TokenVerifier` adapter with explicit algorithm, issuer, and
+  audience requirements, bounded input and policy metadata, and payload-safe `Token` results.
+- Support HMAC verification by default and RSA, ECDSA, PSS, and EdDSA verification through the
+  optional `asymmetric` extra. The adapter does not issue tokens, manage keys, fetch JWKS, or check
+  revocation.
