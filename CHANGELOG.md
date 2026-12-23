@@ -9,3 +9,4 @@ Notable user-facing changes are recorded here.
 - Support HMAC verification by default and RSA, ECDSA, PSS, and EdDSA verification through the
   optional `asymmetric` extra. The adapter does not issue tokens, manage keys, fetch JWKS, or check
   revocation.
+- Document the supported CPython 3.11–3.14 range.
