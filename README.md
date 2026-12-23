@@ -76,6 +76,7 @@ all 31 tests, Ruff lint and format checks, strict mypy, dependency audits, and w
 locally. Hosted CI, external key rotation/JWKS behavior, and identity-provider interoperability
 remain release gates. The local source is not a published release; its API may change before stable
 release.
+The package supports CPython 3.11 through 3.14.
 
 Licensed under Apache-2.0.
 
