@@ -4,6 +4,8 @@ Notable user-facing changes are recorded here.
 
 ## Unreleased
 
+- Install the built wheel and source distribution into isolated targets and import the installed
+  package in CI.
 - Document local workspace installation for the unpublished Auth JWT adapter.
 - Add `PyJWTVerifier`, an `orbit-auth` `TokenVerifier` adapter with explicit algorithm, issuer, and
   audience requirements, bounded input and policy metadata, and payload-safe `Token` results.

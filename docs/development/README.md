@@ -45,6 +45,10 @@ Before a first release:
   credentials, such as trusted publishing with OIDC where the registry supports it. Verify registry
   ownership and release permissions before enabling publication.
 
+Hosted CI now installs each built archive into a separate temporary target without resolving
+dependencies and verifies imports from both targets. This does not validate a clean install against
+separately published Orbit Auth and Core releases.
+
 Until those gates and the publishing workflow are in place, do not publish from a local checkout or
 describe this package as a published release.
 
