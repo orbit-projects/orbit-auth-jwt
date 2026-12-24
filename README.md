@@ -4,15 +4,18 @@
 the capability's provider-neutral `TokenVerifier` contract using PyJWT; neither Core nor
 `orbit-auth` depends on PyJWT.
 
+The package has not been published to PyPI. From the Orbit workspace root, install the local Core,
+Auth, and JWT adapter checkouts:
+
 ```bash
-pip install orbit-core orbit-auth orbit-auth-jwt
+python -m pip install -e ./orbit-core -e ./orbit-auth -e ./orbit-auth-jwt
 ```
 
 This base installation supports HMAC algorithms. For RSA, ECDSA, PSS, or EdDSA verification,
 install the optional cryptography dependency:
 
 ```bash
-pip install 'orbit-auth-jwt[asymmetric]'
+python -m pip install -e ./orbit-core -e ./orbit-auth -e './orbit-auth-jwt[asymmetric]'
 ```
 
 Configuring one of those algorithm families without the extra fails immediately with an

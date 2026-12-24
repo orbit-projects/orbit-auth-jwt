@@ -4,6 +4,7 @@ Notable user-facing changes are recorded here.
 
 ## Unreleased
 
+- Document local workspace installation for the unpublished Auth JWT adapter.
 - Add `PyJWTVerifier`, an `orbit-auth` `TokenVerifier` adapter with explicit algorithm, issuer, and
   audience requirements, bounded input and policy metadata, and payload-safe `Token` results.
 - Support HMAC verification by default and RSA, ECDSA, PSS, and EdDSA verification through the
