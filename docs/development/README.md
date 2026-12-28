@@ -17,11 +17,10 @@ pip-audit --skip-editable --progress-spinner off
 
 Optional SDKs and live-service tests are described by the package README. Do not run an opt-in live test against a shared or production service unless its own documentation explicitly supports that use.
 
-The current local quality matrix passes on CPython 3.11, 3.12, 3.13, and 3.14: all 31 tests, Ruff
-lint and format checks, strict mypy, dependency audits with no known vulnerabilities, and wheel/sdist
-builds pass on each interpreter. Tests use local keys and deterministic verification cases; hosted CI,
-external key rotation/JWKS behavior, and identity-provider interoperability remain separate
-validation gates.
+The test suite uses local keys for deterministic verification cases. External key rotation/JWKS
+behavior and identity-provider interoperability need separate integration validation. Hosted CI
+installs each built archive into an isolated target and checks imports; this does not verify a clean
+install against separately released Orbit Auth dependencies.
 
 ## Release readiness
 
