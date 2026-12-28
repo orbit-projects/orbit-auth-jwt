@@ -4,6 +4,7 @@ Notable user-facing changes are recorded here.
 
 ## Unreleased
 
+- Align architecture installation examples with the unpublished local workspace distribution.
 - Install the built wheel and source distribution into isolated targets and import the installed
   package in CI.
 - Document local workspace installation for the unpublished Auth JWT adapter.
