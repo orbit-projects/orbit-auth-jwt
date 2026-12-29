@@ -13,9 +13,7 @@
 # limitations under the License.
 """Policy validation for the separately installed PyJWT adapter."""
 
-import sys
 from datetime import UTC, datetime
-from types import SimpleNamespace
 
 import jwt
 import pytest
@@ -28,34 +26,27 @@ from orbit_auth_jwt import PyJWTVerifier
 _TEST_HMAC_KEY = "test-key-with-more-than-32-bytes-of-random-looking-material"
 
 
-def test_verifier_maps_verified_claims(monkeypatch: pytest.MonkeyPatch) -> None:
-    now = datetime.now(UTC).timestamp()
-    calls: dict[str, object] = {}
-
-    def decode(credential: str, key: str, **kwargs: object) -> dict[str, object]:
-        calls.update(credential=credential, key=key, kwargs=kwargs)
-        return {
+def test_verifier_maps_claims_from_a_real_signed_token() -> None:
+    now = int(datetime.now(UTC).timestamp())
+    credential = jwt.encode(
+        {
             "sub": "user-1",
             "jti": "token-1",
             "iat": now,
             "exp": now + 60,
             "scope": "read write",
             "iss": "https://issuer.example",
-        }
-
-    monkeypatch.setitem(sys.modules, "jwt", SimpleNamespace(decode=decode))
+            "aud": "api",
+        },
+        _TEST_HMAC_KEY,
+        algorithm="HS256",
+    )
     token = PyJWTVerifier(
         _TEST_HMAC_KEY, issuer="https://issuer.example", audience="api", algorithms=("HS256",)
-    ).verify("compact")
+    ).verify(credential)
     assert isinstance(token, Token)
     assert token.subject == "user-1"
     assert token.scopes == frozenset({"read", "write"})
-    kwargs = calls["kwargs"]
-    assert isinstance(kwargs, dict)
-    assert kwargs["algorithms"] == ["HS256"]
-    assert kwargs["issuer"] == "https://issuer.example"
-    assert kwargs["audience"] == "api"
-    assert kwargs["options"] == {"require": ["sub", "jti", "iat", "exp"]}
 
 
 def test_verifier_accepts_a_real_signed_token_and_rejects_tampering() -> None:
@@ -170,16 +161,12 @@ def test_asymmetric_configuration_explains_missing_optional_extra(
         )
 
 
-def test_verifier_hides_backend_failures(monkeypatch: pytest.MonkeyPatch) -> None:
-    def decode(*args: object, **kwargs: object) -> None:
-        raise RuntimeError("signature details")
-
-    monkeypatch.setitem(sys.modules, "jwt", SimpleNamespace(decode=decode))
+def test_verifier_hides_backend_failures() -> None:
     with pytest.raises(ValueError, match="invalid") as error:
         PyJWTVerifier(_TEST_HMAC_KEY, issuer="https://issuer.example", audience="orbit-api").verify(
-            "compact"
+            "not.a.jwt"
         )
-    assert "signature details" not in str(error.value)
+    assert "signature" not in str(error.value)
     assert error.value.__cause__ is None
     assert error.value.__suppress_context__
 
@@ -245,32 +232,45 @@ def test_verifier_rejects_empty_or_non_string_credentials(credential: object) ->
 @pytest.mark.parametrize(
     "claims",
     [
-        {"sub": 1, "jti": "id", "iat": 1, "exp": 2},
-        {"sub": "u", "jti": "id", "iat": 1, "exp": 2, "scope": [""]},
-        {"sub": "u", "jti": "id", "iat": 1, "exp": 2, "typ": 1},
-        {"sub": "u", "jti": "id", "iat": True, "exp": 2},
+        {"sub": 1},
+        {"scope": [""]},
+        {"typ": 1},
+        {"iat": True},
     ],
 )
 def test_verifier_rejects_malformed_claims(
-    monkeypatch: pytest.MonkeyPatch, claims: dict[str, object]
+    claims: dict[str, object],
 ) -> None:
-    monkeypatch.setitem(sys.modules, "jwt", SimpleNamespace(decode=lambda *args, **kwargs: claims))
+    now = int(datetime.now(UTC).timestamp())
+    signed_claims: dict[str, object] = {
+        "sub": "u",
+        "jti": "id",
+        "iat": now,
+        "exp": now + 60,
+        "iss": "https://issuer.example",
+        "aud": "orbit-api",
+    }
+    signed_claims.update(claims)
+    credential = jwt.encode(signed_claims, _TEST_HMAC_KEY, algorithm="HS256")
     with pytest.raises(ValueError, match="invalid"):
         PyJWTVerifier(_TEST_HMAC_KEY, issuer="https://issuer.example", audience="orbit-api").verify(
-            "compact"
+            credential
         )
 
 
-def test_verifier_bounds_scope_claims(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_verifier_bounds_scope_claims() -> None:
+    now = int(datetime.now(UTC).timestamp())
     claims = {
         "sub": "u",
         "jti": "id",
-        "iat": 1,
-        "exp": 2,
+        "iat": now,
+        "exp": now + 60,
+        "iss": "https://issuer.example",
+        "aud": "orbit-api",
         "scope": [f"scope-{index}" for index in range(1_025)],
     }
-    monkeypatch.setitem(sys.modules, "jwt", SimpleNamespace(decode=lambda *args, **kwargs: claims))
+    credential = jwt.encode(claims, _TEST_HMAC_KEY, algorithm="HS256")
     with pytest.raises(ValueError, match="invalid"):
         PyJWTVerifier(_TEST_HMAC_KEY, issuer="https://issuer.example", audience="orbit-api").verify(
-            "compact"
+            credential
         )

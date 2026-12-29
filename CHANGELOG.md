@@ -4,6 +4,8 @@ Notable user-facing changes are recorded here.
 
 ## Unreleased
 
+- Exercise claim mapping and malformed-claim handling with real signed JWTs instead of replacing
+  the imported PyJWT module in tests.
 - Remove stale local test, lint, type-check, audit, and build results from project documentation, including the remaining architecture status claim.
 - Install the built wheel and source distribution into isolated targets and import the installed
   package in CI.
