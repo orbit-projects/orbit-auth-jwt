@@ -24,14 +24,12 @@ install against separately released Orbit Auth dependencies.
 
 ## Release readiness
 
-Orbit Auth JWT is an unpublished `0.1.0` alpha package. The upstream repository has no version tag
-or GitHub release. Its CI builds a wheel and source distribution but has no package-publishing job;
-these builds do not verify artifact installation or release provenance.
+CI builds a wheel and source distribution for validation. Build success does not verify artifact
+installation or release provenance.
 
 Before a first release:
 
-- Update the package version and replace the `Unreleased` changelog heading with a dated entry.
-  Review the CPython range, `orbit-auth` and PyJWT dependency bounds, and the optional asymmetric
+- Review the CPython range, `orbit-auth` and PyJWT dependency bounds, and the optional asymmetric
   extra metadata.
 - Require the hosted CPython 3.11–3.14 matrix, dependency audit, and wheel/source builds on the exact
   release commit.
@@ -40,16 +38,11 @@ Before a first release:
   against released Orbit Auth dependencies.
 - Review supported algorithm allowlists, key-family separation, issuer/audience policy, sanitized
   failures, and the documented limits around key distribution, rotation, JWKS, and revocation.
-- Add and review a protected publishing workflow that records build provenance and uses short-lived
-  credentials, such as trusted publishing with OIDC where the registry supports it. Verify registry
-  ownership and release permissions before enabling publication.
+- Review release permissions and artifact provenance through the project's release process.
 
 Hosted CI now installs each built archive into a separate temporary target without resolving
 dependencies and verifies imports from both targets. This does not validate a clean install against
 separately published Orbit Auth and Core releases.
-
-Until those gates and the publishing workflow are in place, do not publish from a local checkout or
-describe this package as a published release.
 
 ## Contribution expectations
 
