@@ -171,6 +171,26 @@ def test_verifier_hides_backend_failures() -> None:
     assert error.value.__suppress_context__
 
 
+@pytest.mark.parametrize("missing", ["sub", "jti", "iat", "exp"])
+def test_verifier_requires_standard_claims(missing: str) -> None:
+    now = int(datetime.now(UTC).timestamp())
+    claims: dict[str, object] = {
+        "sub": "user-1",
+        "jti": "token-1",
+        "iat": now,
+        "exp": now + 60,
+        "iss": "https://issuer.example",
+        "aud": "orbit-api",
+    }
+    del claims[missing]
+    credential = jwt.encode(claims, _TEST_HMAC_KEY, algorithm="HS256")
+
+    with pytest.raises(ValueError, match="invalid"):
+        PyJWTVerifier(_TEST_HMAC_KEY, issuer="https://issuer.example", audience="orbit-api").verify(
+            credential
+        )
+
+
 @pytest.mark.parametrize(
     "kwargs",
     [
