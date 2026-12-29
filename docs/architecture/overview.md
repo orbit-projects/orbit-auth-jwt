@@ -6,8 +6,8 @@
 the capability's provider-neutral `TokenVerifier` contract using PyJWT; neither Core nor
 `orbit-auth` depends on PyJWT.
 
-This package is not currently distributed. Its base dependency supports HMAC verification; the
-optional `asymmetric` extra supplies cryptography for RSA, ECDSA, PSS, and EdDSA.
+The base dependency supports HMAC verification; the optional `asymmetric` extra supplies
+cryptography for RSA, ECDSA, PSS, and EdDSA.
 
 This base installation supports HMAC algorithms. For RSA, ECDSA, PSS, or EdDSA verification,
 use the optional `asymmetric` extra.
