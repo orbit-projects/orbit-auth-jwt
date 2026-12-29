@@ -6,19 +6,11 @@
 the capability's provider-neutral `TokenVerifier` contract using PyJWT; neither Core nor
 `orbit-auth` depends on PyJWT.
 
-```bash
-python -m pip install -e ./orbit-core -e ./orbit-auth -e ./orbit-auth-jwt
-```
-
-Run this command from the Orbit workspace root. These distributions are not published; install the
-local source checkouts in editable mode.
+This package is not currently distributed. Its base dependency supports HMAC verification; the
+optional `asymmetric` extra supplies cryptography for RSA, ECDSA, PSS, and EdDSA.
 
 This base installation supports HMAC algorithms. For RSA, ECDSA, PSS, or EdDSA verification,
-install the optional cryptography dependency:
-
-```bash
-python -m pip install -e ./orbit-core -e ./orbit-auth -e './orbit-auth-jwt[asymmetric]'
-```
+use the optional `asymmetric` extra.
 
 Configuring one of those algorithm families without the extra fails immediately with an
 installation hint instead of looking like an invalid end-user token at request time.
@@ -72,7 +64,7 @@ Declared dependencies do not mean that optional providers or services are bundle
 
 ## Implementation layout
 
-Representative implementation files in this checkout:
+Implementation modules:
 
 - `src/orbit_auth_jwt/__init__.py`
 - `src/orbit_auth_jwt/verifier.py`
