@@ -81,8 +81,8 @@ Representative implementation files in this checkout:
 
 ## Status
 
-This package is a v0.1.0-alpha review candidate. Its local Python 3.11–3.14 test, lint, type,
-dependency-audit, and build matrix passes; hosted CI, external key rotation/JWKS behavior, and
+This package is a v0.1.0-alpha review candidate. The supported runtime range is Python 3.11–3.14.
+Use the hosted workflow for CI status on a specific commit. External key rotation/JWKS behavior and
 identity-provider interoperability remain separate release gates. The API may change before stable
 release.
 
