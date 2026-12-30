@@ -4,6 +4,8 @@ Notable user-facing changes are recorded here.
 
 ## Unreleased
 
+- Remove dependency-manifest and source-path inventories from the architecture guide.
+
 - Exercise claim mapping, required claims, and malformed-claim handling with real signed JWTs
   instead of replacing the imported PyJWT module in tests.
 - Remove stale local results and current distribution-status wording from project documentation.
